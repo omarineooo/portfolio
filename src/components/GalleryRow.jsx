@@ -87,7 +87,6 @@ export default function GalleryRow({ items, name, href }) {
   return (
     <div
       ref={row}
-      data-cursor="DRAG"
       className="gallery-row flex w-full select-none gap-[10px] overflow-x-auto overflow-y-hidden md:gap-[16px]"
     >
       {items.map((src, i) => (
@@ -96,7 +95,6 @@ export default function GalleryRow({ items, name, href }) {
           href={href || undefined}
           target={href ? '_blank' : undefined}
           rel={href ? 'noreferrer' : undefined}
-          data-cursor="none"
           className="group relative block shrink-0 overflow-hidden bg-white/5"
           style={{ width: 'clamp(200px, 30vw, 300px)', aspectRatio: '2 / 3' }}
         >

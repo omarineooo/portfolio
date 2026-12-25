@@ -57,7 +57,6 @@ export default function Contact() {
           <div className="mt-2 text-center md:mt-0">
             <a
               href={`mailto:${email}`}
-              data-cursor="EMAIL"
               className="t-serif link-underline text-[18px] leading-[1.3] md:text-[26px]"
             >
               {email}

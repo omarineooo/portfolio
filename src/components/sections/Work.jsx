@@ -105,7 +105,6 @@ export default function Work() {
               type="button"
               data-card
               onClick={() => go(`/work/${p.slug}`)}
-              data-cursor="none"
               className="group relative shrink-0 overflow-hidden bg-[#e6e2d8] text-left"
               style={{ width: 'clamp(280px, 29.6vw, 460px)', aspectRatio: '3 / 4' }}
             >

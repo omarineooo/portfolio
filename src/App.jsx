@@ -4,7 +4,9 @@ import { initSmoothScroll } from './lib/scroll'
 import PageMask from './components/PageMask'
 import Header from './components/Header'
 import Preloader from './components/Preloader'
-import Cursor from './components/Cursor'
+import Snow from './components/Snow'
+import SeasonalSound from './components/SeasonalSound'
+import SeasonalCursor from './components/SeasonalCursor'
 import SideBadge from './components/SideBadge'
 import Home from './pages/Home'
 import WorkIndex from './pages/WorkIndex'
@@ -20,7 +22,9 @@ export default function App() {
   return (
     <PageMask>
       <Preloader onDone={() => setReady(true)} />
-      <Cursor />
+      <Snow />
+      <SeasonalSound />
+      <SeasonalCursor />
       <Header />
       <SideBadge />
       <main className={ready ? '' : 'pointer-events-none'}>

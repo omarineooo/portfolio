@@ -69,6 +69,76 @@ Drop a replacement in at the same path with the same filename and it swaps in.
 - **Loader** — a small film panel and one mono line, once per browser session,
   then the stage lifts into the hero.
 
+## The season
+
+Between **1 December 2026 and 7 January 2027** the site carries a small winter
+season of its own: snow, and the carol under it. Everything in it lives on the
+same two dates.
+
+### Snow
+
+One full-page canvas of small specks in three depths, drifting on a slow wind.
+It blends in difference mode, so each flake is white over the dark sections and
+dark over the cream panels and the paper contact page: it always reads against
+whatever is under it. Three things make it belong rather than sit on top:
+
+- **It arrives.** A short flurry of faster, brighter flakes comes down over the
+  first seconds and thins out into the steady drift.
+- **It answers the pointer.** Flakes near the cursor are pushed aside and curl
+  back, the way the hero leans away from the pointer.
+- **It gathers.** A soft, uneven line of snow builds along the foot of the
+  window over the first minute or so and stays, a hairline rule made of snow.
+
+Reduced-motion visitors get still flakes and no line. It pauses in a hidden tab
+and prints as nothing.
+
+### The carol
+
+*We Wish You a Merry Christmas* — the traditional tune, which is public domain —
+in this site's own instrumental arrangement: a music box over a soft bass note
+per bar and a little room. No recording of anybody else's performance is used.
+The arrangement is generated from a script in the repo:
+
+```
+python3 tools/make-music.py     # writes the .wav
+ffmpeg -i src/assets/audio/wish-you-merry-christmas.wav \
+       -codec:a libmp3lame -b:a 64k -ar 32000 -ac 1 \
+       src/assets/audio/wish-you-merry-christmas.mp3
+```
+
+The encoded loop is 32 seconds, 250 KB. It tries to start the moment the page
+loads; where the browser blocks sound before a gesture, the first thing the
+visitor does (a scroll, a move, a tap, a key) starts it instead. A small mono
+chip at the foot of the page stops it, and that choice is remembered. If the
+visitor prefers it silent from the start, set `music.on` to `false`.
+
+### The pointer
+
+For the same dates, the browser's arrow becomes a small evergreen: a 22×26 PNG
+with its hot spot on the tip, so the click still lands exactly where the tree
+points. Links, buttons and anything clickable keep the normal hand, touch
+devices never see it, and it is a plain CSS cursor rather than an element
+following the mouse, so it costs nothing per frame. Outside the window the class
+comes off and the browser's own arrow is back.
+
+### Turning it off
+
+The window and the sound are in the data file:
+
+```js
+// src/data/site.js
+seasonal: {
+  snow: { from: '2026-12-01', until: '2027-01-08' },
+  music: { on: true, volume: 0.42 },
+},
+```
+
+`from` is the first day it shows, `until` the first day it is gone (both local
+time). Outside that range both components render nothing at all: no canvas, no
+loop, no audio element, no chip, nothing left in the page. To run it another
+winter, change the two dates; to drop the season entirely, delete the
+`seasonal` block or set `until` in the past.
+
 ## Knowingly left as is
 
 - **The about section's footage.** The reference runs real film there. There is
@@ -78,9 +148,8 @@ Drop a replacement in at the same path with the same filename and it swaps in.
   its image is a typographic still in the site's own language — the name on a
   hairline grid with its stack in the margin — rather than a screenshot of
   GitHub. Replace `src/assets/work/warith.jpg` when the project has a live page.
-- **Hover on touch.** The "click for more details" line over the work cards and
-  the second layer on the featured cards appear on hover only; on a phone there
-  is no hover, so those cards read as plain cards.
+- **Hover on touch.** The second layer on the featured cards appears on hover
+  only; on a phone there is no hover, so those cards read as plain cards.
 - **The loader film** is a short black-and-white clip generated for the site
   (`src/assets/intro.mp4`). Swap the file, or delete the `<video>` in
   `src/components/Preloader.jsx`, and the loader still works.

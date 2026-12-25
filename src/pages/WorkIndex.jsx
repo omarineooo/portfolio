@@ -121,7 +121,6 @@ export default function WorkIndex() {
                       key={vi}
                       type="button"
                       onClick={() => go(`/work/${p.slug}`)}
-                      data-cursor={t(site.work.hint)}
                       aria-label={`${p.name} — view ${vi + 1}`}
                       className={`group relative overflow-hidden bg-[#e6e2d8] text-left ${
                         views(p.slug).length <= 3 ? 'h-full min-w-0 flex-1' : 'h-full shrink-0'
@@ -160,10 +159,6 @@ export default function WorkIndex() {
                   ))}
                 </div>
 
-                <div className="t-mono absolute bottom-[18px] left-[20px] flex items-center gap-[8px] text-[12px] uppercase tracking-[-0.01em]">
-                  {t(site.work.hint)}
-                  <span aria-hidden="true">↗</span>
-                </div>
               </div>
             </article>
           ))}
@@ -201,7 +196,6 @@ export default function WorkIndex() {
               type="button"
               data-card
               onClick={() => go(`/work/${p.slug}`)}
-              data-cursor={t(site.work.hint)}
               className="group block w-full px-[14px] text-left"
             >
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#e6e2d8]">

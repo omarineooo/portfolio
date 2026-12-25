@@ -8,7 +8,6 @@ export default function SideBadge() {
       href="https://github.com/omarineooo"
       target="_blank"
       rel="noreferrer"
-      data-cursor="GITHUB"
       className="group fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 md:block"
       aria-label={t(site.meta.badge.side)}
     >

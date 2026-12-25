@@ -32,6 +32,16 @@ export const site = {
     },
   },
 
+  // The seasonal overlay. Snow falls over the site between these two dates and
+  // stops on its own after the second one, leaving nothing behind. Dates are
+  // local YYYY-MM-DD: the first day it shows, and the first day it is gone.
+  seasonal: {
+    snow: { from: '2026-12-01', until: '2027-01-08' },
+    // the carol over the snow: on by default, at this volume, same dates.
+    // Set on: false to keep the season silent.
+    music: { on: true, volume: 0.42 },
+  },
+
   nav: {
     work: { en: 'Work' },
     contact: { en: 'Contact' },
@@ -147,7 +157,6 @@ export const site = {
 
   work: {
     label: { en: '(Featured work)' },
-    hint: { en: 'Click for more details' },
     items: [
       {
         slug: 'cappuccino',

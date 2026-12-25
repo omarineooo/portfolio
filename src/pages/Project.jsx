@@ -65,7 +65,6 @@ export default function Project() {
                   target="_blank"
                   rel="noreferrer"
                   className="link-underline inline-block"
-                  data-cursor="OPEN"
                 >
                   {item.link.label} ↗
                 </a>
@@ -78,7 +77,6 @@ export default function Project() {
                     target="_blank"
                     rel="noreferrer"
                     className="link-underline inline-block"
-                    data-cursor="GITHUB"
                   >
                     Repository ↗
                   </a>
@@ -128,7 +126,6 @@ export default function Project() {
         type="button"
         onClick={() => go(`/work/${next.slug}`)}
         className="group mt-[64px] block w-full border-t border-white/20 px-[14px] pt-[22px] text-left md:mt-[110px] md:px-[30px] md:pt-[26px]"
-        data-cursor="NEXT"
       >
         <div className="flex items-start justify-between">
           <span className="t-mono text-[12px] uppercase tracking-[-0.01em] text-white/60 md:text-[14px]">

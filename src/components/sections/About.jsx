@@ -98,7 +98,6 @@ export default function About() {
           href={site.meta.linkedin}
           target="_blank"
           rel="noreferrer"
-          data-cursor="OPEN"
           aria-label="Omar Mahmoud on LinkedIn"
           className="group relative mx-auto block aspect-[16/9] w-full max-w-[1080px] overflow-hidden bg-[#0a0d0a] outline-none focus-visible:ring-2 focus-visible:ring-white/70"
         >

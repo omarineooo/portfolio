@@ -195,11 +195,64 @@ html.lenis, html.lenis body { height: auto; }
   .page-mask-disc { width: 270vw; height: 270vw; }
 }
 
-/* ---------- custom cursor ---------- */
-@media (pointer: fine) {
-  html, body, a, button, [role='button'], input, textarea, select, summary {
-    cursor: none !important;
-  }
+/* ---------- seasonal snow ---------- */
+.snow-layer {
+  mix-blend-mode: difference;
+  animation: snow-in 2400ms ease-out both;
+}
+@keyframes snow-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow-layer { animation: none; }
+}
+@media print {
+  .snow-layer { display: none; }
+}
+
+/* ---------- seasonal pointer ---------- */
+/* a small evergreen for the season; the hot spot is the tip of the tree */
+.season-cursor,
+.season-cursor body {
+  cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAaCAYAAACzdqxAAAAEHklEQVR4nMVUbWxTVRh+zmlHP7bOFYg6+CFIQhQZgZDgD0UBiYkxJBMwshFDgOAH02BiJCImSNRpTISFIAg/RFTM2IY/NEESDAMzDdFp/bGAU0e28dF27drbe9f2tr3nPP7oSjadtpoY3+T+Oe/7POe5z/ueF/i/gqQkKQwjOs9KRBaVzsrhyhYA56UQgm6BI7JKngQpAJS+f63WBQAZa+Rxp2CSzDBtRVsm5v5x7NmzR5KUoVCojnTC73Yd1ruPve2QTqp/ODSbpKjEkj+r7e52AwDz5rG4GeHtTcucQGODMzRyhXQyneVUT+kTSZcQQllWbIXP6z+3atdmFU7G3TVeH9xSqov7213ZdPrRmltuPV2qLa+0+IvCMIaCjp26cX10iE1vtujeSxc5eO1nbmjdrgbCv5A5M5JKXZtRqq+E2AUAphHdrpQ9YKWiP5LKvjzYz+8uh0hSmUbkJ6XsAcuIPlfOkqku8AOAZURW5/Npu+34DrVz30bHGEuo3Fh8MwCEw+HqignHSSUADA5eqied8PEvj3Lkmy1q5Nut+vXjezWZzyQSww0A0NHRUZnacc9cAATpXPi6r4e1jQ3O/vfX88DRJ+hfs0B9cq6TpOrv6+uuKb3MSoiLY1aw3rqeGGZ907LCtDV3873PP+bJ818wsHYRqxvvKYSuhEiVPTER83ekxcYlb6wjc3z+4Kt6/pZVuu2zIyxkE8xnEjx25lMueOphNrW2aM0sbSv+wkTslL6SFHZqZL6dSSQz6VHGYsNWxoqR2uaG1haufnkj83aKdjrB+OhVyzKjKmenCmYiev/E3gCTlxCFECxIZXh8wQeThnFHtdd/wuevxZZ9u/TpH3rw/a99WPvGDu32eBHwVZ/Im+acaZ7aJQUWhkocZb0et0Nta3tJ+RsX6jmblnPupgdY3digt+57USknq9Jm7Nm/wk9aIr29vVUAkLFizYG6+q7XPjog2i+cEbOCMwUJaGrUB2eIjp6zouXQXvgDMw/lssnN4zZMauDNMSEphRA6mbyxzuOtad/5wTv64KkPRW3ddKE1pZRCAoAm6ZJSpZJxPt34pG7b9oos2GPNtcFZXSUOAHBPMJ2mGXksELita8wexX0Ll+CRZctBElnbRjaTAQF4vV7h9/vdLiFhZsdQYA6BuvpOw4g0A2gvkd9cIMlkstZbpVtllbsaSimPf7oEtASgofOLIb2LAQAq+xtcnp5izq1zmYSWLpd0HCdt5+XuYDBolm3gBJt29n7Vwe7OwyyozJFKMJMMLz1l4Pz4yRw3MOgA8EUH+lUschUr1j8zjex2j2OdYt0KoDiuN/fy5E7+YWGThBBzHZKeu5be65qdnAfA8Qmx0iG7IcRKpyLFUwQBIG2OXL5z6UNnAcA0473FVKz8Y/gv4ncKWp4mPlW8nAAAAABJRU5ErkJggg==") 11 2, auto;
+}
+.season-cursor a,
+.season-cursor button,
+.season-cursor [role='button'],
+.season-cursor summary,
+.season-cursor label {
+  cursor: pointer;
+}
+
+/* ---------- seasonal sound ---------- */
+.sound-chip {
+  mix-blend-mode: difference;
+  transition: opacity 200ms ease;
+}
+.sound-chip:hover { opacity: 0.65; }
+.sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 9px;
+}
+.sound-bars i {
+  display: block;
+  width: 2px;
+  height: 3px;
+  background: currentColor;
+  transition: height 200ms ease;
+}
+.sound-bars.is-on i { animation: sound-bar 820ms ease-in-out infinite alternate; }
+.sound-bars.is-on i:nth-child(2) { animation-delay: 170ms; }
+.sound-bars.is-on i:nth-child(3) { animation-delay: 340ms; }
+@keyframes sound-bar {
+  from { height: 3px; }
+  to { height: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-bars.is-on i { animation: none; height: 6px; }
 }
 
 /* ---------- project gallery row ---------- */
