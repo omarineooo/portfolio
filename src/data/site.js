@@ -44,11 +44,22 @@ export const site = {
 
   nav: {
     work: { en: 'Work' },
+    certificates: { en: 'Certificates' },
     contact: { en: 'Contact' },
     lan: { en: 'LAN' },
     backHome: { en: 'Back home' },
     menu: { en: 'Menu' },
     close: { en: 'Close' },
+  },
+
+  // the certificates page (the awards section has its own `certificates` list)
+  certificatesPage: {
+    label: { en: '(Certificates)' },
+    title: { en: 'Certificates' },
+    awardLabel: { en: '(Award)' },
+    coursesLabel: { en: '(Courses)' },
+    photosLabel: { en: '(Photos)' },
+    photosEmpty: { en: 'No photos yet.' },
   },
 
   // the loading screen

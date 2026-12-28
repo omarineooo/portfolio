@@ -14,6 +14,7 @@ import Home from './pages/Home'
 // never downloads them, and a project link loads its own chunk alongside
 const WorkIndex = lazy(() => import('./pages/WorkIndex'))
 const Project = lazy(() => import('./pages/Project'))
+const Certificates = lazy(() => import('./pages/Certificates'))
 
 // the two inner chunks are pulled in once the first screen is up, so a click on
 // a project lands on code that is already in memory and never has to wait on a
@@ -23,6 +24,7 @@ function useWarmRoutes() {
     const warm = () => {
       import('./pages/WorkIndex').catch(() => {})
       import('./pages/Project').catch(() => {})
+      import('./pages/Certificates').catch(() => {})
     }
     if (typeof window.requestIdleCallback === 'function') {
       const id = window.requestIdleCallback(warm, { timeout: 2500 })
@@ -93,6 +95,7 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/work" element={<WorkIndex />} />
               <Route path="/work/:slug" element={<Project />} />
+              <Route path="/certificates" element={<Certificates />} />
               <Route path="*" element={<Home />} />
             </Routes>
           </Suspense>

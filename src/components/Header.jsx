@@ -134,8 +134,9 @@ export default function Header() {
           ©{String(site.meta.name.en || 'OMAR').toUpperCase()}
         </button>
 
-        <nav className="t-mono flex items-center gap-[16px] uppercase tracking-[-0.01em] md:gap-[34px]">
+        <nav className="t-mono flex items-center gap-[11px] uppercase tracking-[-0.01em] md:gap-[34px]">
           <Slide onClick={() => go('/work')}>{t(site.nav.work)}</Slide>
+          <Slide onClick={() => go('/certificates')}>{t(site.nav.certificates)}</Slide>
           <Slide onClick={() => go('/#contact')}>{t(site.nav.contact)}</Slide>
         </nav>
       </div>
