@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import site from '../data/site'
 import { useLang } from '../lib/lang'
@@ -33,8 +33,13 @@ export default function WorkIndex() {
 
   const pad = (n) => String(n).padStart(2, '0')
 
-  // the pinned sideways travel
-  useEffect(() => {
+  // the pinned sideways travel.
+  // A layout effect on purpose: the pin wraps this section in a spacer div, and
+  // the cleanup that unwraps it has to run before React takes the section out
+  // of the DOM. In a passive effect the removal happened first and React threw
+  // "removeChild ... not a child of this node", which blanked the page on every
+  // route change out of here.
+  useLayoutEffect(() => {
     const el = root.current
     const row = track.current
     if (!el || !row) return undefined

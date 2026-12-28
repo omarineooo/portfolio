@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import site from '../../data/site'
 import { useLang } from '../../lib/lang'
@@ -21,7 +21,9 @@ export default function Work() {
   const fill = useRef(null)
   const ticks = useRef(null)
 
-  useEffect(() => {
+  // layout effect for the same reason as the work index: the pin wraps the
+  // section in a spacer, and it must be unwrapped before React removes it
+  useLayoutEffect(() => {
     const el = root.current
     const row = track.current
     if (!el || !row) return undefined
