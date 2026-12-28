@@ -19,8 +19,9 @@ npm run build
 
 That writes a `dist/` folder you can put on any static host (Netlify, Vercel,
 GitHub Pages, Cloudflare Pages). It is a single-page app, so the host needs to
-send unknown paths to `index.html` — every one of those hosts has a one-click
-setting for that ("SPA fallback" / "rewrite to index.html").
+send unknown paths to `index.html`. On Vercel that is `vercel.json`, which ships
+in this project and is copied into `dist/` on every build; on other hosts use
+their "SPA fallback" setting.
 
 ## The one file you edit
 
@@ -36,7 +37,8 @@ Two fields worth knowing:
 - `site.meta.phone` / `site.meta.phoneHref` — the number shown in the contact
   rows and the link behind it.
 
-Project images are in `src/assets/work/`, one per project, all 900×1350 (2:3).
+Project images are in `src/assets/work/` as `.webp`, one per project (they were
+JPEG until 27 Dec 2026: same pixels, same look, half the bytes).
 Drop a replacement in at the same path with the same filename and it swaps in.
 
 ## What is in this build

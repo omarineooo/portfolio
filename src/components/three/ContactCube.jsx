@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import * as THREE from 'three'
 
 /**
  * The footer's mark, built to the reference's contact figure.
@@ -16,7 +15,16 @@ export default function ContactCube({ progress }) {
 
   useEffect(() => {
     const canvas = ref.current
-    if (!canvas) return
+    if (!canvas) return undefined
+
+    let cancelled = false
+    let stop = () => {}
+
+    // same as the hero: three.js arrives as its own chunk, never on the
+    // critical path. This block sits at the foot of the page, so by the time
+    // it is on screen the module is already in memory.
+    import('three').then((THREE) => {
+    if (cancelled) return
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
     renderer.setClearAlpha(0)
@@ -160,7 +168,8 @@ export default function ContactCube({ progress }) {
     }
     raf = requestAnimationFrame(frame)
 
-    return () => {
+    stop = () => {
+      cancelled = true
       cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
@@ -172,6 +181,12 @@ export default function ContactCube({ progress }) {
       edges.geometry.dispose()
       edges.material.dispose()
       renderer.dispose()
+    }
+    }).catch(() => {})
+
+    return () => {
+      cancelled = true
+      stop()
     }
   }, [progress])
 

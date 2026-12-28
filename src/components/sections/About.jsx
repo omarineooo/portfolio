@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import site from '../../data/site'
 import { useLang } from '../../lib/lang'
 import { ScrollTrigger } from '../../lib/scroll'
-import portrait from '../../assets/about/portrait.jpg'
+import portrait from '../../assets/about/portrait.webp'
 
 /**
  * The statement screen. The reference sets one long justified paragraph in
@@ -106,6 +106,10 @@ export default function About() {
             src={portrait}
             alt={site.about.film.cam.en ? 'Omar Mahmoud' : 'Omar Mahmoud'}
             draggable="false"
+            loading="lazy"
+            decoding="async"
+            width="2160"
+            height="1215"
             className="absolute inset-0 h-full w-full object-cover transition-[filter,transform] duration-[700ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:brightness-[1.1]"
           />
           {/* the camera's own grade: cool, dim, and darker at the edges so the HUD reads */}

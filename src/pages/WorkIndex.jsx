@@ -136,6 +136,8 @@ export default function WorkIndex() {
                         alt=""
                         aria-hidden="true"
                         draggable="false"
+                        loading="lazy"
+                        decoding="async"
                         style={{ objectPosition: focusFor(src) }}
                         className="absolute inset-0 h-full w-full scale-[1.18] object-cover blur-[6px] brightness-[1.2] saturate-[1.0] transition-transform duration-[1000ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.45]"
                       />
@@ -177,7 +179,13 @@ export default function WorkIndex() {
                 i === active ? 'opacity-100 ring-1 ring-white/90' : 'opacity-60 hover:opacity-100'
               }`}
             >
-              <img src={images[p.image]} alt="" className="h-full w-full object-cover" />
+              <img
+                src={images[p.image]}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
             </button>
           ))}
         </div>
@@ -204,6 +212,8 @@ export default function WorkIndex() {
                   alt=""
                   aria-hidden="true"
                   draggable="false"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full scale-[1.18] object-cover blur-[6px] brightness-[1.2]"
                 />
                 <span className="absolute inset-0 bg-[#f0ede4]/22" />

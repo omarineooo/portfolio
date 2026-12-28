@@ -24,8 +24,8 @@ Everything you would want to edit is in **`src/data/site.js`** — one file:
 
 Every string is `{ en: '...', ar: '...' }`, so both languages are edited in the same place.
 
-Project images live in `src/assets/work/` and are wired up in the `images` map at the top of
-`src/components/sections/Work.jsx`.
+Project images live in `src/assets/work/` as `.webp` and are wired up in `src/pages/workImages.js`.
+To swap one, replace the file with the same name (`.webp`); the build hashes and optimises it.
 
 ## Stack
 

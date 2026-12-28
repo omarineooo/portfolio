@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import * as THREE from 'three'
 import site from '../../data/site'
 
 /* ------------------------------------------------------------------ */
@@ -142,7 +141,7 @@ const FRAG = /* glsl */ `
   }
 `
 
-function makeNameTexture() {
+function makeNameTexture(THREE) {
   const rawName = site.meta.name
   const text = String(typeof rawName === 'string' ? rawName : (rawName && rawName.en) || 'Omar Mahmoud').toUpperCase()
   const c = document.createElement('canvas')
@@ -199,7 +198,17 @@ export default function HeroCanvas() {
 
   useEffect(() => {
     const canvas = ref.current
-    if (!canvas) return
+    if (!canvas) return undefined
+
+    let cancelled = false
+    let stop = () => {}
+
+    // three.js is the heaviest dependency on the page, so it is pulled in as
+    // its own chunk after the first paint instead of blocking it. On a first
+    // visit the intro panel covers the gap; a returning visitor sees the sheet
+    // come up as it always did, a few frames later.
+    import('three').then((THREE) => {
+    if (cancelled) return
 
     const renderer = new THREE.WebGLRenderer({
       canvas,
@@ -227,8 +236,7 @@ export default function HeroCanvas() {
     }
 
     let nameAspect = 0
-    let disposed = false
-    let nameTex = makeNameTexture()
+    let nameTex = makeNameTexture(THREE)
     nameAspect = nameTex.aspect
     uniforms.uName.value = nameTex.texture
 
@@ -269,8 +277,8 @@ export default function HeroCanvas() {
         .load('700 400px "Inter Tight"')
         .then(() => document.fonts.ready)
         .then(() => {
-          if (disposed) return
-          const next = makeNameTexture()
+          if (cancelled) return
+          const next = makeNameTexture(THREE)
           const prev = uniforms.uName.value
           uniforms.uName.value = next.texture
           if (prev && prev !== next.texture) prev.dispose()
@@ -330,6 +338,13 @@ export default function HeroCanvas() {
 
     const loop = () => {
       if (!visible) return
+      // the sheet is fully covered once the next section is on screen: stop
+      // drawing there and pick up again on the way back, so the page does not
+      // keep the GPU busy while the visitor reads further down
+      if (window.scrollY > window.innerHeight * 1.05) {
+        raf = 0
+        return
+      }
       const now = performance.now()
       const dt = Math.min(0.05, (now - t0) / 1000)
       t0 = now
@@ -353,15 +368,30 @@ export default function HeroCanvas() {
     }
     raf = requestAnimationFrame(loop)
 
-    return () => {
-      disposed = true
+    const onScroll = () => {
+      if (!raf && !document.hidden && window.scrollY <= window.innerHeight * 1.05) {
+        t0 = performance.now()
+        raf = requestAnimationFrame(loop)
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    stop = () => {
+      cancelled = true
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('scroll', onScroll)
       document.removeEventListener('visibilitychange', onVis)
       if (uniforms.uName.value) uniforms.uName.value.dispose()
       material.dispose()
       renderer.dispose()
+    }
+    }).catch(() => {})
+
+    return () => {
+      cancelled = true
+      stop()
     }
   }, [])
 
